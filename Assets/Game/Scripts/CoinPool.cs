@@ -40,9 +40,9 @@ public class CoinPool : MonoBehaviour
 
     public void ReturnObject(Coin coin)
     {
+        coin.OnCollect -= ReturnObject;
+
         coin.gameObject.SetActive(false);
         _pool.Enqueue(coin);
     }
 }
-
-

@@ -1,8 +1,10 @@
+using System;
 using UnityEngine;
 
 public class InputerPlayerMove : MonoBehaviour
 {
-    [SerializeField] private Mover _moverPlayer;
+    public event Action<Vector2> OnMove;
+    public event Action OnJump;
 
     private void Update()
     {
@@ -12,12 +14,12 @@ public class InputerPlayerMove : MonoBehaviour
     private void InputKey()
     {
         if (Input.GetKey(KeyCode.A))
-            _moverPlayer.Move(Vector2.left);
+            OnMove?.Invoke(Vector2.left);
 
         if (Input.GetKey(KeyCode.D))
-            _moverPlayer.Move(Vector2.right);
+            OnMove?.Invoke(Vector2.right);
 
-        if (Input.GetKey(KeyCode.Space) && _moverPlayer.IsGrounded())
-            _moverPlayer.Jump();
+        if (Input.GetKeyDown(KeyCode.Space))
+            OnJump?.Invoke();
     }
 }

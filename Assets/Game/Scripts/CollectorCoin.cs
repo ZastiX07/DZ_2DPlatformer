@@ -1,20 +1,17 @@
+using Microsoft.Win32.SafeHandles;
 using UnityEngine;
+using static UnityEngine.Rendering.DebugUI;
 
 public class CollectorCoin : MonoBehaviour
 {
-    public float Wallet { get; private set; } = 0f;
-
-    public void AddCoins(float amount)
-    {
-        Wallet += amount;
-        Debug.Log($"Кошелёк: {Wallet}$");
-    }
+    [SerializeField] private Wallet _wallet;
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.transform.TryGetComponent(out Coin coin))
         {
-            coin.Collect(this);
+            _wallet.GetCoin(coin);
         }
     }
 }
+

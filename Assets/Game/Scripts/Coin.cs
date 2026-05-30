@@ -9,9 +9,8 @@ public class Coin : MonoBehaviour
 
     public float Value => _value;
 
-    public void Collect(CollectorCoin collector)
+    public void Collect()
     {
-        collector.AddCoins(_value);
         OnCollect?.Invoke(this);
         gameObject.SetActive(false);
     }
