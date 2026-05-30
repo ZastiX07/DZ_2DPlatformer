@@ -1,6 +1,4 @@
-using Microsoft.Win32.SafeHandles;
 using UnityEngine;
-using static UnityEngine.Rendering.DebugUI;
 
 public class CollectorCoin : MonoBehaviour
 {
@@ -10,8 +8,7 @@ public class CollectorCoin : MonoBehaviour
     {
         if (collision.transform.TryGetComponent(out Coin coin))
         {
-            _wallet.GetCoin(coin);
+            _wallet.AddCoin(coin);
         }
     }
 }
-

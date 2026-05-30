@@ -6,9 +6,16 @@ public class WalletView : MonoBehaviour
     [SerializeField] private Wallet _wallet;
     [SerializeField] private TextMeshProUGUI _text;
 
-    private void Update()
+    private void Start()
     {
         WalletInfo();
+        
+        _wallet.OnCoinsChanged += WalletInfo;
+    }
+
+    private void OnDisable()
+    {
+        _wallet.OnCoinsChanged -= WalletInfo;
     }
 
     private void WalletInfo()

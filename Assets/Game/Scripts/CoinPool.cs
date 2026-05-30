@@ -20,7 +20,6 @@ public class CoinPool : MonoBehaviour
 
         coin.gameObject.SetActive(false);
 
-        coin.OnCollect += ReturnObject;
 
         _pool.Enqueue(coin);
 
@@ -35,12 +34,14 @@ public class CoinPool : MonoBehaviour
         coin.transform.rotation = rotation;
         coin.gameObject.SetActive(true);
 
+        coin.Collected += ReturnObject;
+
         return coin;
     }
 
     public void ReturnObject(Coin coin)
     {
-        coin.OnCollect -= ReturnObject;
+        coin.Collected -= ReturnObject;
 
         coin.gameObject.SetActive(false);
         _pool.Enqueue(coin);

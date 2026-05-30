@@ -3,12 +3,13 @@ using UnityEngine;
 
 public class Spawner : MonoBehaviour
 {
+    private const int MaxSpawn = 3;
+    private const int MinSpawn = 1;
+
     [SerializeField] private CoinPool _pool;
     [SerializeField] private Vector2 _spawnAreaSize = new Vector2(4f, 4f);
 
     private float _cooldown = 1.5f;
-    private const int _minSpawn = 1;
-    private const int _maxSpawn = 3;
 
     private void Start()
     {
@@ -17,9 +18,11 @@ public class Spawner : MonoBehaviour
 
     private IEnumerator Spawn()
     {
+        WaitForSeconds cooldown = new WaitForSeconds(_cooldown);
+
         while (true)
         {
-            int spawnCount = Random.Range(_minSpawn, _maxSpawn + 1);
+            int spawnCount = Random.Range(MinSpawn, MaxSpawn + 1);
 
             for (int i = 0; i < spawnCount; i++)
             {
@@ -27,7 +30,7 @@ public class Spawner : MonoBehaviour
                 Coin coin = _pool.GetObject(spawnPosition, Quaternion.identity);
             }
 
-            yield return new WaitForSeconds(_cooldown);
+            yield return cooldown;
         }
     }
 

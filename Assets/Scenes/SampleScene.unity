@@ -424,6 +424,10 @@ PrefabInstance:
       value: Enemy1
       objectReference: {fileID: 0}
     - target: {fileID: 5771310751176962501, guid: 2740d21002ccc8146ab57060aea04bfd, type: 3}
+      propertyPath: _flipper
+      value: 
+      objectReference: {fileID: 1700406084}
+    - target: {fileID: 5771310751176962501, guid: 2740d21002ccc8146ab57060aea04bfd, type: 3}
       propertyPath: _rigidbody2D
       value: 
       objectReference: {fileID: 221304382}
@@ -433,7 +437,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3245423026262834710, guid: 2740d21002ccc8146ab57060aea04bfd, type: 3}
       insertIndex: -1
       addedObject: {fileID: 790447577}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3430591528446516894, guid: 2740d21002ccc8146ab57060aea04bfd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1700406084}
   m_SourcePrefab: {fileID: 100100000, guid: 2740d21002ccc8146ab57060aea04bfd, type: 3}
 --- !u!1 &421859892 stripped
 GameObject:
@@ -620,6 +627,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7458c3dcfcf36943b1dfc398c269af4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InputerPlayerMove
+--- !u!114 &421859912
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 421859892}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: deca0900d87a43b4cb861ed8e1e19067, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Flipper
 --- !u!1 &492775334
 GameObject:
   m_ObjectHideFlags: 0
@@ -1275,6 +1294,11 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &971430813 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3430591528446516894, guid: 2740d21002ccc8146ab57060aea04bfd, type: 3}
+  m_PrefabInstance: {fileID: 275719970}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1276592604
 GameObject:
   m_ObjectHideFlags: 0
@@ -1450,6 +1474,18 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3245423026262834710, guid: 2740d21002ccc8146ab57060aea04bfd, type: 3}
   m_PrefabInstance: {fileID: 275719970}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1700406084
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 971430813}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: deca0900d87a43b4cb861ed8e1e19067, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Flipper
 --- !u!1 &1875381429
 GameObject:
   m_ObjectHideFlags: 0
@@ -2093,9 +2129,17 @@ PrefabInstance:
       value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 7621949227112221371, guid: f7f25b5648e5d8645bfa1b1439642f47, type: 3}
+      propertyPath: _flipper
+      value: 
+      objectReference: {fileID: 421859912}
+    - target: {fileID: 7621949227112221371, guid: f7f25b5648e5d8645bfa1b1439642f47, type: 3}
       propertyPath: _checkRadius
       value: 0.01
       objectReference: {fileID: 0}
+    - target: {fileID: 7621949227112221371, guid: f7f25b5648e5d8645bfa1b1439642f47, type: 3}
+      propertyPath: _inputerService
+      value: 
+      objectReference: {fileID: 421859905}
     - target: {fileID: 7621949227112221371, guid: f7f25b5648e5d8645bfa1b1439642f47, type: 3}
       propertyPath: _spriteRenderer
       value: 
@@ -2146,6 +2190,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8858067408140110327, guid: f7f25b5648e5d8645bfa1b1439642f47, type: 3}
       insertIndex: -1
       addedObject: {fileID: 421859911}
+    - targetCorrespondingSourceObject: {fileID: 8858067408140110327, guid: f7f25b5648e5d8645bfa1b1439642f47, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 421859912}
   m_SourcePrefab: {fileID: 100100000, guid: f7f25b5648e5d8645bfa1b1439642f47, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

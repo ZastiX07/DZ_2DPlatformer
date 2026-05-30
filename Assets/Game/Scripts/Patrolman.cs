@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class Patrolman : MonoBehaviour
 {
+    [SerializeField] private Flipper _flipper;
     [SerializeField] private Rigidbody2D _rigidbody2D;
     [SerializeField] private float _radiusX = 3f;
     [SerializeField] private float _radiusY = 3f;
@@ -23,8 +24,8 @@ public class Patrolman : MonoBehaviour
     private void Patrol()
     {
         _rigidbody2D.linearVelocity = new Vector2(_direction * _speed, _rigidbody2D.linearVelocity.y);
-
-        Flip();
+        
+        _flipper.Flip(_direction);
 
         float currentX = transform.position.x;
         float rightBorder = _startPosition.x + _radiusX;
@@ -38,20 +39,5 @@ public class Patrolman : MonoBehaviour
         {
             _direction = 1;
         }
-    }
-
-    private void Flip()
-    {
-        Vector3 scale = transform.localScale;
-        scale.x = Mathf.Abs(scale.x) * _direction;
-        transform.localScale = scale;
-    }
-
-    private void OnDrawGizmosSelected()
-    {
-        Gizmos.color = Color.yellow;
-        Vector2 startPos = Application.isPlaying ? _startPosition : (Vector2)transform.position;
-        Vector2 size = new Vector2(_radiusX * 2, _radiusY * 2);
-        Gizmos.DrawWireCube(startPos, size);
     }
 }

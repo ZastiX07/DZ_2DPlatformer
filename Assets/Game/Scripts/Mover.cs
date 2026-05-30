@@ -1,10 +1,10 @@
-using UnityEditor.Tilemaps;
 using UnityEngine;
 
 public class Mover : MonoBehaviour
 {
+    [SerializeField] private Flipper _flipper;
     [SerializeField] private SpriteRenderer _spriteRenderer;
-    [SerializeField] private InputerPlayerMove _inputerPlayerMove;
+    [SerializeField] private InputerService _inputerService;
     [SerializeField] private PlayerAnimation _playerAnimation;
     [SerializeField] private Rigidbody2D _rigidbody;
     [SerializeField] private GameObject _groundChecker;
@@ -16,14 +16,14 @@ public class Mover : MonoBehaviour
 
     private void OnEnable()
     {
-        _inputerPlayerMove.OnMove += Move;
-        _inputerPlayerMove.OnJump += Jump;
+        _inputerService.OnMove += Move;
+        _inputerService.OnJump += Jump;
     }
 
     private void OnDisable()
     {
-        _inputerPlayerMove.OnMove -= Move;
-        _inputerPlayerMove.OnJump -= Jump;
+        _inputerService.OnMove -= Move;
+        _inputerService.OnJump -= Jump;
     }
 
     public float Speed => _speed;
@@ -33,7 +33,7 @@ public class Mover : MonoBehaviour
         _rigidbody.linearVelocity = direction * _speed;
         _playerAnimation.PlayMove();
 
-        Flip(direction.x);
+        _flipper.Flip(direction.x);
     }
 
     public void Jump()
@@ -51,13 +51,5 @@ public class Mover : MonoBehaviour
         Collider2D hit = Physics2D.OverlapCircle(_groundChecker.transform.position, _checkRadius, _ground);
 
         return hit != null;
-    }
-
-    private void Flip(float direction)
-    {
-        if (direction != 0)
-        {
-            _spriteRenderer.flipX = direction < 0;
-        }
     }
 }
