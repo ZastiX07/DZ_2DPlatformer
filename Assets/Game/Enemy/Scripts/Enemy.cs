@@ -1,9 +1,9 @@
 using UnityEngine;
-[RequireComponent(typeof(Fighter))]
+[RequireComponent(typeof(Fighter), typeof(Patrolman), typeof(Rigidbody2D))]
 
 public class Enemy : MonoBehaviour
 {
-    [SerializeField] private string _enemyName = "Враг";
+    [SerializeField] private string Name = "Враг";
     [SerializeField] private float _detectionRange = 5f;
     [SerializeField] private float _chaseSpeed = 3f;
 
@@ -13,20 +13,20 @@ public class Enemy : MonoBehaviour
     private Rigidbody2D _rigidbody;
     private Fighter _fighter;
 
-    public string EnemyName => _enemyName;
+    public string EnemyName => Name;
 
     private void Start()
     {
+        _fighter = GetComponent<Fighter>();
         _patrolman = GetComponent<Patrolman>();
         _rigidbody = GetComponent<Rigidbody2D>();
-        _fighter = GetComponent<Fighter>();
     }
 
     private void Update()
     {
         if (_target == null) return;
 
-        float distance = Vector2.Distance(transform.position, _target.position);
+        float distance = (transform.position - _target.position).sqrMagnitude;
 
         if (distance <= _detectionRange)
         {
@@ -51,7 +51,16 @@ public class Enemy : MonoBehaviour
         if (collision.gameObject.TryGetComponent(out Player player))
         {
             _fighter.Attack(player.GetComponent<Fighter>());
-            Debug.Log($"{_enemyName} атаковал {player.PlayerName}");
+            Debug.Log($"{Name} атаковал {player.Name}");
+        }
+
+        if (collision.gameObject.TryGetComponent(out Fighter fighter))
+        {
+            if (fighter != _fighter)
+            {
+                _fighter.Attack(fighter);
+                Debug.Log($"{Name} атаковал {fighter.name}");
+            }
         }
     }
 }

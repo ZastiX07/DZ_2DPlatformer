@@ -27,7 +27,7 @@ public class SpawnerCoin : MonoBehaviour
             for (int i = 0; i < spawnCount; i++)
             {
                 Vector3 spawnPosition = GetRandomSpawnPosition();
-                Coin coin = _pool.GetObject(spawnPosition, Quaternion.identity);
+                Coin coin = _pool.Get(spawnPosition, Quaternion.identity);
             }
 
             yield return cooldown;

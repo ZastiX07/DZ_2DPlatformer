@@ -7,7 +7,7 @@ public class Mover : MonoBehaviour
     [SerializeField] private InputerService _inputerService;
     [SerializeField] private PlayerAnimation _playerAnimation;
     [SerializeField] private Rigidbody2D _rigidbody;
-    [SerializeField] private GameObject _groundChecker;
+    [SerializeField] private Transform _groundChecker;
     [SerializeField] private LayerMask _ground;
 
     [SerializeField] private float _speed = 1f;
@@ -43,12 +43,11 @@ public class Mover : MonoBehaviour
             _rigidbody.linearVelocity = new Vector2(_rigidbody.linearVelocity.x, _jumpheight);
             _playerAnimation.PlayJump();
         }
-       
     }
 
     private bool IsGrounded()
     {
-        Collider2D hit = Physics2D.OverlapCircle(_groundChecker.transform.position, _checkRadius, _ground);
+        Collider2D hit = Physics2D.OverlapCircle(_groundChecker.position, _checkRadius, _ground);
 
         return hit != null;
     }

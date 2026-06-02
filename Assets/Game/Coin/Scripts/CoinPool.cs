@@ -11,37 +11,36 @@ public class CoinPool : MonoBehaviour
     private void Awake()
     {
         for (int i = 0; i < _size; i++)
-            CreateNewCoin();
+            Create();
     }
 
-    private Coin CreateNewCoin()
+    private Coin Create()
     {
         Coin coin = Instantiate(_coinPrefab, transform);
 
         coin.gameObject.SetActive(false);
-
 
         _pool.Enqueue(coin);
 
         return coin;
     }
 
-    public Coin GetObject(Vector3 position, Quaternion rotation)
+    public Coin Get(Vector3 position, Quaternion rotation)
     {
-        Coin coin = _pool.Count > 0 ? _pool.Dequeue() : CreateNewCoin();
+        Coin coin = _pool.Count > 0 ? _pool.Dequeue() : Create();
 
         coin.transform.position = position;
         coin.transform.rotation = rotation;
         coin.gameObject.SetActive(true);
 
-        coin.Collected += ReturnObject;
+        coin.Collected += Return;
 
         return coin;
     }
 
-    public void ReturnObject(Coin coin)
+    public void Return(Coin coin)
     {
-        coin.Collected -= ReturnObject;
+        coin.Collected -= Return;
 
         coin.gameObject.SetActive(false);
         _pool.Enqueue(coin);

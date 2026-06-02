@@ -7,17 +7,17 @@ public class Patrolman : MonoBehaviour
 
     private Vector2 _startPosition;
     private int _direction = 1;
-    private Rigidbody2D _rb;
+    private Rigidbody2D _rigidbody;
 
     private void Start()
     {
         _startPosition = transform.position;
-        _rb = GetComponent<Rigidbody2D>();
+        _rigidbody = GetComponent<Rigidbody2D>();
     }
 
     private void FixedUpdate()
     {
-        _rb.linearVelocity = new Vector2(_direction * _speed, 0);
+        _rigidbody.linearVelocity = new Vector2(_direction * _speed, 0);
 
         transform.localScale = new Vector3(_direction, 1, 1);
 
