@@ -450,9 +450,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3430591528446516894, guid: 2740d21002ccc8146ab57060aea04bfd, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1700406084}
-    - targetCorrespondingSourceObject: {fileID: 3430591528446516894, guid: 2740d21002ccc8146ab57060aea04bfd, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1700406089}
   m_SourcePrefab: {fileID: 100100000, guid: 2740d21002ccc8146ab57060aea04bfd, type: 3}
 --- !u!1 &421859892 stripped
 GameObject:
@@ -594,8 +591,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fighter
   _damage: 100
-  _health: 100
-  _maxHealth: 100
 --- !u!114 &421859919
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -608,6 +603,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: deca0900d87a43b4cb861ed8e1e19067, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Flipper
+--- !u!114 &421859920
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 421859892}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c09dd0fbb419d8b448f4f3e0f42c9d0b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CollectorHealthBox
+  _targetHealther: {fileID: 421859921}
+--- !u!114 &421859921 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2432310685166984266, guid: f7f25b5648e5d8645bfa1b1439642f47, type: 3}
+  m_PrefabInstance: {fileID: 9065440146102438798}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 421859892}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32d2c1d696c1fdb4bba5d25f702dd5ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Healther
 --- !u!1 &492775334
 GameObject:
   m_ObjectHideFlags: 0
@@ -1551,21 +1570,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41c2d4c702b4acf489a2988dd9227de8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
---- !u!114 &1700406089
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 971430813}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6458184f7bb58614cbd2baf5bd8bc1e2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Fighter
-  _damage: 10
-  _health: 100
-  _maxHealth: 100
 --- !u!1 &1875381429
 GameObject:
   m_ObjectHideFlags: 0
@@ -2290,6 +2294,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8858067408140110327, guid: f7f25b5648e5d8645bfa1b1439642f47, type: 3}
       insertIndex: -1
       addedObject: {fileID: 421859918}
+    - targetCorrespondingSourceObject: {fileID: 8858067408140110327, guid: f7f25b5648e5d8645bfa1b1439642f47, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 421859920}
   m_SourcePrefab: {fileID: 100100000, guid: f7f25b5648e5d8645bfa1b1439642f47, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

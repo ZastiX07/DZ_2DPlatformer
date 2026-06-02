@@ -1,5 +1,7 @@
 using UnityEngine;
-[RequireComponent(typeof(Fighter), typeof(Patrolman), typeof(Rigidbody2D))]
+
+[RequireComponent(typeof(Rigidbody2D))]
+[RequireComponent(typeof(Attacker), typeof(Patrolman), typeof(Healther))]
 
 public class Enemy : MonoBehaviour
 {
@@ -11,21 +13,36 @@ public class Enemy : MonoBehaviour
 
     private Patrolman _patrolman;
     private Rigidbody2D _rigidbody;
-    private Fighter _fighter;
+    private Attacker _attacker;
+    private Healther _healther;
 
     public string EnemyName => Name;
 
     private void Start()
     {
-        _fighter = GetComponent<Fighter>();
+        _attacker = GetComponent<Attacker>();
         _patrolman = GetComponent<Patrolman>();
         _rigidbody = GetComponent<Rigidbody2D>();
+        _healther = GetComponent<Healther>();
+
+        _healther.OnDeath += HandleDeath;
+    }
+
+    private void OnDestroy()
+    {
+        if (_healther != null)
+            _healther.OnDeath -= HandleDeath;
     }
 
     private void Update()
     {
-        if (_target == null) return;
+        if (_target == null || _healther.Health <= 0) return;
 
+        ChaseTarget();
+    }
+
+    private void ChaseTarget()
+    {
         float distance = (transform.position - _target.position).sqrMagnitude;
 
         if (distance <= _detectionRange)
@@ -48,19 +65,23 @@ public class Enemy : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.TryGetComponent(out Player player))
-        {
-            _fighter.Attack(player.GetComponent<Fighter>());
-            Debug.Log($"{Name} атаковал {player.Name}");
-        }
+        if (_healther.Health <= 0) return;
 
-        if (collision.gameObject.TryGetComponent(out Fighter fighter))
+        if (collision.gameObject.TryGetComponent(out Healther targetHealther))
         {
-            if (fighter != _fighter)
+            if (targetHealther != _healther)
             {
-                _fighter.Attack(fighter);
-                Debug.Log($"{Name} атаковал {fighter.name}");
+                _attacker.Attack(targetHealther);
+                Debug.Log($"{Name} атаковал {targetHealther.name}");
             }
         }
+    }
+
+    private void HandleDeath()
+    {
+        Debug.Log($"{Name} погиб!");
+        _patrolman.enabled = false;
+        _rigidbody.linearVelocity = Vector2.zero;
+        Destroy(gameObject);
     }
 }

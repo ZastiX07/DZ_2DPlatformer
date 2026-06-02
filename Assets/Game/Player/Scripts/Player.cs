@@ -1,39 +1,54 @@
 using UnityEngine;
 
-[RequireComponent(typeof(Rigidbody2D), typeof(Fighter))]
+[RequireComponent(typeof(Rigidbody2D), typeof(Attacker), typeof(Healther))]
 public class Player : MonoBehaviour
 {
     [SerializeField] private string _playerName = "Игрок";
+
     public Rigidbody2D Rigidbody { get; private set; }
 
-    private Fighter _fighter;
+    private Attacker _attacker;
+    private Healther _healther;
+
     public string Name => _playerName;
 
     private void Awake()
     {
         Rigidbody = GetComponent<Rigidbody2D>();
-        _fighter = GetComponent<Fighter>();
+        _attacker = GetComponent<Attacker>();
+        _healther = GetComponent<Healther>();
+
+        _healther.OnDeath += HandleDeath;
+    }
+
+    private void OnDestroy()
+    {
+        if (_healther != null)
+            _healther.OnDeath -= HandleDeath;
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.TryGetComponent(out Fighter fighter))
+        if (collision.gameObject.TryGetComponent(out Healther targetHealther))
         {
-            if (fighter != _fighter)
+            if (targetHealther != _healther)
             {
-                _fighter.Attack(fighter);
-
-                Debug.Log($"{_playerName} атаковал {fighter.name}");
+                _attacker.Attack(targetHealther);
+                Debug.Log($"{_playerName} атаковал {targetHealther.name}");
             }
         }
 
         if (collision.gameObject.TryGetComponent(out HealthBox healthBox))
         {
-            _fighter.Heal(healthBox.Value);
-
+            _healther.Heal(healthBox.Value);
             healthBox.Collect();
-
-            Debug.Log($"{_playerName} подобрал аптечку");
+            Debug.Log($"{_playerName} подобрал аптечку. Здоровье: {_healther.Health}");
         }
+    }
+
+    private void HandleDeath()
+    {
+        Debug.Log($"{_playerName} погиб!");
+        Rigidbody.simulated = false;
     }
 }
