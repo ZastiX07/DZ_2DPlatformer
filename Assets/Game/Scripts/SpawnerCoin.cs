@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-public class Spawner : MonoBehaviour
+public class SpawnerCoin : MonoBehaviour
 {
     private const int MaxSpawn = 3;
     private const int MinSpawn = 1;
